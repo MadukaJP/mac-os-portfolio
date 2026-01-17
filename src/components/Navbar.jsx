@@ -1,17 +1,20 @@
 import dayjs from "dayjs"
 
 import { navIcons, navLinks } from "../constants"
-import { useState, useEffect } from "react"
+import { useEffect, useRef } from "react"
 
 
 const Navbar = () => {
-  const [time, setTime] = useState(null)
+  const timeRef = useRef(dayjs().format("ddd, MMM D h:mm:ss A"))
 
   useEffect(() => {
-    setInterval(() => {
-      setTime(dayjs().format("ddd, MMM D h:mm A"))
+    const intervalId = setInterval(() => {
+      timeRef.current.textContent = dayjs().format("ddd, MMM D h:mm:ss A")
     }, 1000)
+
+    return () => clearInterval(intervalId) // cleanup
   }, [])
+
 
   return (
     <nav>
@@ -40,7 +43,7 @@ const Navbar = () => {
         </div>
 
 
-        <time>{time}</time>  
+        <time ref={timeRef}></time>
       </div>
     </nav>
   )
