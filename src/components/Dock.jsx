@@ -6,7 +6,7 @@ import gsap from 'gsap';
 import useWindowStore from '../store/window';
 
 const Dock = () => {
-    const { openWindow, closeWindow, windows } = useWindowStore();
+    const { openWindow, closeWindow, restoreWindow, windows } = useWindowStore();
     const dockRef = useRef(null);
 
     useGSAP(() => {
@@ -69,9 +69,11 @@ const Dock = () => {
             return;
         }
 
-        if (window.isOpen) {
+        if (window.isFullMinimized) {
+            restoreWindow(id);
+        } else if (window.isOpen) {
             closeWindow(id);
-        } else {
+        }  else {
             openWindow(id);
         }
 
@@ -81,7 +83,7 @@ const Dock = () => {
         <section id="dock" >
             <div ref={dockRef} className="dock-container">
                 {dockApps.map(({ id, name, icon, canOpen }) => (
-                    <div key={id} className='relative flex justify-center'>
+                    <div key={id} id={`${id}-dock`} className='relative flex justify-center'>
                         <button
                             type="button"
                             className="dock-icon"

@@ -91,20 +91,67 @@ const WindowWrappper = (Component, windowKey) => {
         useGSAP(() => {
             const el = ref.current;
 
-            if (!el || !isFullMinimized) return;
+            if (!el) return;
 
-            gsap.to(el, {
-                opacity: 0,
-                scale: 0,
-                x: "50%",
-                y: "100%",
-                duration: 0.4,
-                ease: "power2.out"
-            })
 
-            setTimeout(() => {
-                closeWindow(windowKey);
-            }, 400)
+            if (isFullMinimized) {
+                const computedStyle = window.getComputedStyle(el);
+                const transform = computedStyle.transform;
+                const rect = el.getBoundingClientRect();
+                const dockIcon = document.getElementById(`${windowKey}-dock`);
+                const dockIconRect = dockIcon.getBoundingClientRect();
+
+                // Parse transform matrix to get x, y values
+                let x = 0, y = 0;
+                if (transform && transform !== 'none') {
+                    const matrix = transform.match(/matrix\(([^)]+)\)/);
+                    if (matrix) {
+                        const values = matrix[1].split(',');
+                        x = parseFloat(values[4]) || 0;
+                        y = parseFloat(values[5]) || 0;
+                    }
+                }
+
+                previousPositionRef.current = { x, y, rect };
+
+                //   Target dock icon position 
+                // Target position (center → center)
+                const targetX =
+                    dockIconRect.left +
+                    dockIconRect.width / 2 -
+                    (rect.left + rect.width / 2) +
+                    x;
+
+                const targetY =
+                    dockIconRect.top +
+                    dockIconRect.height / 2 -
+                    (rect.top + rect.height / 2) +
+                    y + 50;
+
+                gsap.to(el, {
+                    x: targetX,
+                    y: targetY,
+                    scale: 0.1,
+                    opacity: 0,
+                    duration: 0.45,
+                    ease: "power3.in",
+                    transformOrigin: "center center",
+                });
+            } else if (previousPositionRef.current) {
+
+                // Restore previous position
+                const x = previousPositionRef.current.x;
+                const y = previousPositionRef.current.y;
+
+                gsap.to(el, {
+                    opacity: 1,
+                    scale: 1,
+                    x: x,
+                    y: y,
+                    duration: 0.4,
+                    ease: "power2.out"
+                })
+            }
 
         }, [isFullMinimized]);
 
@@ -118,7 +165,7 @@ const WindowWrappper = (Component, windowKey) => {
             const [instance] = Draggable.create(el, {
                 onPress: () => focusWindow(windowKey),
                 bounds: { top: -10, left: -100, width: window.innerWidth + 200, height: window.innerHeight + 200 },
-                trigger: "#window-header",
+                trigger: `.${windowKey}-header`,
                 dragClickables: false,
             })
 
@@ -133,7 +180,9 @@ const WindowWrappper = (Component, windowKey) => {
             el.style.display = isOpen ? 'block' : 'none';
         }, [isOpen]);
 
-        return <section id={windowKey} ref={ref} style={{ zIndex }}
+        return <section
+            onClick={() => focusWindow(windowKey)}
+            id={windowKey} ref={ref} style={{ zIndex }}
             className={`absolute 
                 ${isMaximized && 'w-full h-full'}`}
         >

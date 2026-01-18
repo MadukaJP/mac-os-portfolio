@@ -13,7 +13,6 @@ const useWindowStore = create(immer(set => ({
             if (!win) return;
 
             win.isOpen = true;
-            win.isFullMinimized = false;
             win.zIndex = state.nextZIndex;
             win.data = data ?? win.data;
             state.nextZIndex++;
@@ -49,6 +48,15 @@ const useWindowStore = create(immer(set => ({
     focusWindow: (windowKey) => set(state => {
         const win = state.windows[windowKey];
         win.zIndex = state.nextZIndex++;
+    }),
+
+    restoreWindow: (windowKey) => set(state => {
+        const win = state.windows[windowKey];
+
+        if (!win) return;
+
+        win.isFullMinimized = false;
+
     }),
 })));
 

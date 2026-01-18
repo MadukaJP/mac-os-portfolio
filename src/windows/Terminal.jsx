@@ -2,15 +2,14 @@ import React from 'react'
 import WindowWrappper from '../hoc/WindowWrappper'
 import { techStack } from '../constants'
 import { Check, Flag } from 'lucide-react'
-import { WindowControls } from '../components'
+import { WindowHeader } from '../components'
 
 const Terminal = () => {
     return (
         <>
-            <div id="window-header">
-                <WindowControls target="terminal" />
+            <WindowHeader target="terminal">
                 <h2>Tech Stack</h2>
-            </div>
+            </WindowHeader>
 
             <div className='techstack cursor-default'>
                 <p>
