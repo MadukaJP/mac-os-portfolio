@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import {immer} from "zustand/middleware/immer";
+import { immer } from "zustand/middleware/immer";
 import { INITIAL_Z_INDEX, WINDOW_CONFIG } from "../constants";
 
 const useWindowStore = create(immer(set => ({
@@ -13,6 +13,7 @@ const useWindowStore = create(immer(set => ({
             if (!win) return;
 
             win.isOpen = true;
+            win.isFullMinimized = false;
             win.zIndex = state.nextZIndex;
             win.data = data ?? win.data;
             state.nextZIndex++;
@@ -22,10 +23,27 @@ const useWindowStore = create(immer(set => ({
         const win = state.windows[windowKey];
 
         if (!win) return;
-        
+
         win.isOpen = false;
         win.zIndex = INITIAL_Z_INDEX;
         win.data = null;
+    }),
+
+    adjustWindow: (windowKey, type = "min") => set(state => {
+        const win = state.windows[windowKey];
+
+        if (!win) return;
+        if (type === "min") {
+            if (!win.isMaximized) {
+                win.zIndex = INITIAL_Z_INDEX;
+                // win.data = null;
+                win.isFullMinimized = true;
+                
+            }
+            win.isMaximized = false;
+        } else {
+            win.isMaximized = true;
+        }
     }),
 
     focusWindow: (windowKey) => set(state => {

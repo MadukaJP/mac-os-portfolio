@@ -8,7 +8,7 @@ gsap.registerPlugin(Draggable)
 
 const App = () => {
   return (
-    <main>
+    <main id="app">
       <Navbar />
       <Welcome />
       <Dock />
