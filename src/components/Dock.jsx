@@ -75,7 +75,6 @@ const Dock = () => {
             openWindow(id);
         }
 
-        console.log(window);
     }
 
     return (
