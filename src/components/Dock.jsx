@@ -3,8 +3,10 @@ import { dockApps } from '../constants';
 import { Tooltip } from 'react-tooltip';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
+import useWindowStore from '../store/window';
 
 const Dock = () => {
+    const { openWindow, closeWindow, windows } = useWindowStore();
     const dockRef = useRef(null);
 
     useGSAP(() => {
@@ -32,7 +34,7 @@ const Dock = () => {
         }
 
         const handleMouseMove = (e) => {
-            const {left} = dock.getBoundingClientRect();
+            const { left } = dock.getBoundingClientRect();
 
             animateIcons(e.clientX - left)
         }
@@ -57,7 +59,24 @@ const Dock = () => {
         }
     })
 
-    const toggleApp = (app) => { };
+    const toggleApp = ({ id, canOpen }) => {
+        if (!canOpen) return;
+
+        const window = windows[id];
+
+        if (!window) {
+            console.log("window not found");
+            return;
+        }
+
+        if (window.isOpen) {
+            closeWindow(id);
+        } else {
+            openWindow(id);
+        }
+
+        console.log(window);
+    }
 
     return (
         <section id="dock" >
