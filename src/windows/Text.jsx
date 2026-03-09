@@ -1,6 +1,6 @@
 import React from 'react'
 import { FileText } from 'lucide-react'
-import WindowWrappper from '../hoc/WindowWrappper'
+import WindowWrapper from '../hoc/WindowWrapper'
 import { WindowHeader } from '../components'
 import useWindowStore from '../store/window'
 
@@ -57,7 +57,7 @@ const Text = () => {
     )
 }
 
-const TextWindow = WindowWrappper(Text, 'txtfile')
+const TextWindow = WindowWrapper(Text, 'txtfile')
 
 export default TextWindow
 

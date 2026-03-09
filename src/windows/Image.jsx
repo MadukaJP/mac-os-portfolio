@@ -1,6 +1,6 @@
 import React from 'react'
 import { ImageOff } from 'lucide-react'
-import WindowWrappper from '../hoc/WindowWrappper'
+import WindowWrapper from '../hoc/WindowWrapper'
 import { WindowHeader } from '../components'
 import useWindowStore from '../store/window'
 
@@ -33,6 +33,6 @@ const Image = () => {
     )
 }
 
-const ImageWindow = WindowWrappper(Image, 'imgfile')
+const ImageWindow = WindowWrapper(Image, 'imgfile')
 
 export default ImageWindow

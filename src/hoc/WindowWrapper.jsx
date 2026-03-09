@@ -4,7 +4,7 @@ import {useGSAP} from '@gsap/react';
 import gsap from 'gsap';
 import Draggable from 'gsap/Draggable';
 
-const WindowWrappper = (Component, windowKey) => {
+const WindowWrapper = (Component, windowKey) => {
     const Wrapped = (props) => {
         const {windows, focusWindow} = useWindowStore();
         const {isOpen, zIndex, isMaximized, isFullMinimized} = windows[windowKey];
@@ -237,11 +237,11 @@ const WindowWrappper = (Component, windowKey) => {
             <Component {...props}/>
         </section>
     } 
-    Wrapped.displayName = `WindowWrappper(${
+    Wrapped.displayName = `WindowWrapper(${
         Component.displayName || Component.name || 'Component'
     })`;
 
     return Wrapped
 }
 
-export default WindowWrappper;
+export default WindowWrapper;

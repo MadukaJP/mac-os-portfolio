@@ -1,5 +1,5 @@
 import React from 'react'
-import WindowWrappper from '../hoc/WindowWrappper'
+import WindowWrapper from '../hoc/WindowWrapper'
 import {
     ChevronLeft,
     ChevronRight,
@@ -80,6 +80,6 @@ const Safari = () => {
     )
 }
 
-const SafariWindow = WindowWrappper(Safari, 'safari')
+const SafariWindow = WindowWrapper(Safari, 'safari')
 
 export default SafariWindow;

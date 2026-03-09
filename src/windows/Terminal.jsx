@@ -1,5 +1,5 @@
 import React from 'react'
-import WindowWrappper from '../hoc/WindowWrappper'
+import WindowWrapper from '../hoc/WindowWrapper'
 import { techStack } from '../constants'
 import { Check, Flag } from 'lucide-react'
 import { WindowHeader } from '../components'
@@ -60,6 +60,6 @@ const Terminal = () => {
 
     )
 }
-const TerminalWIndow = WindowWrappper(Terminal, 'terminal')
+const TerminalWIndow = WindowWrapper(Terminal, 'terminal')
 
 export default TerminalWIndow

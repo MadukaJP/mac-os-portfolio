@@ -1,5 +1,5 @@
 import React from 'react'
-import WindowWrappper from '../hoc/WindowWrappper'
+import WindowWrapper from '../hoc/WindowWrapper'
 import {WindowHeader} from '../components';
 import {Download} from 'lucide-react';
 import {pdfjs, Document, Page} from 'react-pdf';
@@ -34,6 +34,6 @@ const Resume = () => {
     )
 }
 
-const ResumeWindow = WindowWrappper(Resume, 'resume');
+const ResumeWindow = WindowWrapper(Resume, 'resume');
 
 export default ResumeWindow

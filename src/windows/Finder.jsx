@@ -1,5 +1,5 @@
 import React from 'react'
-import WindowWrappper from '../hoc/WindowWrappper'
+import WindowWrapper from '../hoc/WindowWrapper'
 import {WindowHeader} from '../components'
 import {Search} from 'lucide-react'
 import {locations} from '../constants'
@@ -100,6 +100,6 @@ const Finder = () => {
     )
 }
 
-const FinderWindow = WindowWrappper(Finder, 'finder')
+const FinderWindow = WindowWrapper(Finder, 'finder')
 
 export default FinderWindow
