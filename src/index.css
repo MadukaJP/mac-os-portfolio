@@ -30,6 +30,7 @@ body {
 @utility abs-center {
   @apply absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2;
 }
+
  
 @layer base {
   main {
@@ -59,6 +60,24 @@ body {
       @apply text-sm font-medium text-black;
     }
   }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+  
+    ::-webkit-scrollbar-track {
+      @apply bg-transparent;
+    }
+  
+    ::-webkit-scrollbar-thumb {
+      @apply bg-gray-100 rounded-full;
+    }
+  
+    ::-webkit-scrollbar-thumb:hover {
+      @apply bg-gray-200/30;
+    }
 }
  
 @layer components {
@@ -115,7 +134,7 @@ body {
   }
  
   #window-header {
-    @apply flex items-center px-4 py-3 rounded-t-lg bg-gray-50 border-b border-gray-200 select-none text-sm text-gray-400;
+    @apply flex justify-between items-center px-4 py-3 rounded-t-lg bg-gray-50 border-b border-gray-200 select-none text-sm text-gray-400;
   }
  
   #safari {
@@ -361,17 +380,15 @@ body {
   #imgfile {
     @apply w-xl absolute top-40 left-2/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
  
-    #window-header {
-      p {
-        @apply font-bold text-[#5f6266];
+      h2 {
+        @apply font-bold text-sm text-center w-full;
       }
-    }
  
     .preview {
-      @apply p-2 bg-gray-200 max-h-[70vh];
- 
+      @apply p-2 bg-gray-200 h-[70vh] overflow-auto flex items-center justify-center;
+
       img {
-        @apply w-full h-fit object-contain object-center;
+        @apply max-w-full max-h-full w-auto h-auto object-contain object-center;
       }
     }
   }
@@ -394,3 +411,4 @@ body {
     }
   }
 }
+

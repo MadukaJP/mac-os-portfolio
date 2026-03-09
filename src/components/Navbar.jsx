@@ -2,14 +2,17 @@ import dayjs from "dayjs"
 
 import { navIcons, navLinks } from "../constants"
 import { useEffect, useRef } from "react"
+import { useToggleApp } from "../hooks/useToggleApp"
 
 
 const Navbar = () => {
-  const timeRef = useRef(dayjs().format("ddd, MMM D h:mm:ss A"))
+  const timeRef = useRef(dayjs().format("ddd, MMM D h:mm A"))
+  const toggleApp = useToggleApp()
+  
 
   useEffect(() => {
     const intervalId = setInterval(() => {
-      timeRef.current.textContent = dayjs().format("ddd, MMM D h:mm:ss A")
+      timeRef.current.textContent = dayjs().format("ddd, MMM D h:mm A")
     }, 1000)
 
     return () => clearInterval(intervalId) // cleanup
@@ -23,8 +26,10 @@ const Navbar = () => {
         <p className="font-bold">JohnPeter's Portfolio</p>
 
         <ul>
-          {navLinks.map(({ id, name }) => (
-            <li key={id}>
+          {navLinks.map(({ id, name, type }) => (
+            <li key={id}
+            onClick={() => toggleApp(type)}
+            >
               <p>{name}</p>
             </li>
           ))}
