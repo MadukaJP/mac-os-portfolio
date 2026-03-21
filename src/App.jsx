@@ -1,18 +1,29 @@
-import React from 'react'
-import { Dock, Navbar, Welcome } from './components'
-import { Draggable } from 'gsap/Draggable'
-import gsap from 'gsap'
-import { Terminal, Safari, Resume, Finder, Text, Image, Contact, Home } from './windows'
+import React from "react";
+import { Dock, MobileNavbar, Navbar, Welcome } from "./components";
+import { Draggable } from "gsap/Draggable";
+import gsap from "gsap";
+import {
+  Terminal,
+  Safari,
+  Resume,
+  Finder,
+  Text,
+  Image,
+  Contact,
+  Home,
+} from "./windows";
+import { MobileFinder, MobileHome } from "./mobile";
 
-
-gsap.registerPlugin(Draggable)
+gsap.registerPlugin(Draggable);
 
 const App = () => {
   return (
     <main id="app">
       <Navbar />
+      <MobileNavbar />
       <Welcome />
       <Dock />
+      <Home />
 
       <Terminal />
       <Safari />
@@ -21,9 +32,11 @@ const App = () => {
       <Text />
       <Image />
       <Contact />
-      <Home />
+      
+      <MobileHome />
+      <MobileFinder />
     </main>
-  )
-}
+  );
+};
 
-export default App
+export default App;

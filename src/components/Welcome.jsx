@@ -19,7 +19,7 @@ const renderText = (text, className, baseWeight = 400) => {
   return [...text].map((char, index) => (
     <span key={index} className={className}
       style={{
-        fontVariationSettings: `'whgt' ${baseWeight}`
+        fontVariationSettings: `'wght' ${baseWeight}`
       }}
     >{char === " " ? "\u00A0" : char}
     </span>
@@ -74,30 +74,30 @@ const setupTextHover = (container, type) => {
 const Welcome = () => {
   const titleRef = useRef(null);
   const subtitleRef = useRef(null);
+  const mobileSubtitleRef = useRef(null);
 
   useGSAP(() => {
-   const titleCleanup = setupTextHover(titleRef.current, "title");
+    const titleCleanup = setupTextHover(titleRef.current, "title");
     const subtitleCleanup = setupTextHover(subtitleRef.current, "subtitle");
+    const mobileSubtitleCleanup = setupTextHover(mobileSubtitleRef.current, "subtitle");
 
     return () => {
       titleCleanup();
       subtitleCleanup();
+      mobileSubtitleCleanup();
     }
   }, [])
  
   return (
     <section id="welcome">
-      <p ref={subtitleRef}>{renderText("Hey, I'm JohnPeter! Welcome to my", "text-3xl font-georama", 100)}</p>
+      <p ref={subtitleRef} className="max-lg:hidden">{renderText("Hey, I'm JohnPeter! Welcome to my", "text-3xl font-georama", 100)}</p>
+      <p ref={mobileSubtitleRef} className="lg:hidden">{renderText("Hey, I'm JP! Welcome to my", "text-2xl font-georama", 100)}</p>
       <h1 ref={titleRef} className="mt-7"
       >
-        {renderText("Portfolio", "text-9xl italic font-georama")}
+        {renderText("Portfolio", "text-9xl max-sm:text-7xl italic font-georama")}
       </h1>
 
-      <div className="small-screen">
-        <p>
-          This Portfolio is designed for desktop/tablet screens only.
-        </p>
-      </div>
+
     </section>
   )
 }

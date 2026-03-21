@@ -6,6 +6,7 @@ import Text from './Text'
 import Image from './Image'
 import Contact from './Contact'
 import Home from './Home'
+import MobileHome from '../mobile/MobileHome'
 
 
-export { Terminal, Safari, Resume, Finder, Text, Image, Contact, Home }
+export { Terminal, Safari, Resume, Finder, Text, Image, Contact, Home, MobileHome };

@@ -3,5 +3,6 @@ import Welcome from "./Welcome";
 import Dock from "./Dock";
 import WindowControls from "./WindowControls";
 import WindowHeader from "./WindowHeader";
+import MobileNavbar from "./MobileNavbar";
 
-export { Navbar, Welcome, Dock, WindowControls, WindowHeader };
+export { Navbar, MobileNavbar, Welcome, Dock, WindowControls, WindowHeader };

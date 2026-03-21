@@ -144,7 +144,7 @@ const WindowWrapper = (Component, windowKey) => {
                 
                     targetY =
                       dockIconRect.top + dockIconRect.height / 2 -
-                      (rect.top + rect.height / 2) + y;
+                      (-40 + rect.top + rect.height / 2) + y;
                   } else {
                     // 🎯 Fallback → animate to center of screen
                     const bottomCenterX = window.innerWidth / 2;

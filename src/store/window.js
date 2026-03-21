@@ -6,6 +6,7 @@ const useWindowStore = create(immer(set => ({
     windows: WINDOW_CONFIG,
     nextZIndex: INITIAL_Z_INDEX + 1,
 
+
     openWindow: (windowKey, data = null) =>
         set(state => {
             const win = state.windows[windowKey];
@@ -57,6 +58,14 @@ const useWindowStore = create(immer(set => ({
 
         win.isFullMinimized = false;
 
+    }),
+
+    setLocationStatus: (windowKey, status) => set(state => {
+        const win = state.windows[windowKey];
+
+        if (!win) return;
+
+        win.hasActiveLocation = status;
     }),
 })));
 

@@ -4,10 +4,12 @@ import { Tooltip } from 'react-tooltip';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import useWindowStore from '../store/window';
+import { useIsMobile } from '../hooks/useIsMobile';
 
 const Dock = () => {
-    const { openWindow, closeWindow, restoreWindow, windows } = useWindowStore();
+    const { openWindow, closeWindow, restoreWindow, setLocationStatus, windows } = useWindowStore();
     const dockRef = useRef(null);
+    const isMobile = useIsMobile();
 
     useGSAP(() => {
         const dock = dockRef.current
@@ -69,6 +71,10 @@ const Dock = () => {
             return;
         }
 
+        if (id === "finder" && !isMobile) {
+            setLocationStatus(id, true);
+        }
+
         if (window.isFullMinimized) {
             restoreWindow(id);
         } else if (window.isOpen) {
@@ -81,8 +87,10 @@ const Dock = () => {
     return (
         <section id="dock" >
             <div ref={dockRef} className="dock-container">
-                {dockApps.map(({ id, name, icon, canOpen }) => (
-                    <div key={id} id={`${id}-dock`} className='relative flex justify-center'>
+                {dockApps.map(({ id, name, icon, canOpen }, index) => (
+                    <div key={id} id={`${id}-dock`} className={`relative flex justify-center
+                    ${index >= dockApps.length - 2 && 'max-sm:hidden' }
+                    `}>
                         <button
                             type="button"
                             className="dock-icon"
