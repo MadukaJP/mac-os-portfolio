@@ -1,22 +1,45 @@
-import dayjs from "dayjs"
-import { navIcons, navLinks } from "../constants"
-import { useEffect, useRef } from "react"
-import { useToggleApp } from "../hooks/useToggleApp"
-
+import dayjs from "dayjs";
+import { navIcons, navLinks } from "../constants";
+import { useEffect, useRef } from "react";
+import { useToggleApp } from "../hooks/useToggleApp";
+import { locations } from "../constants";
+import useLocationStore from "../store/location";
+import useWindowStore from "../store/window";
 
 const Navbar = () => {
-  const timeRef = useRef(dayjs().format("ddd, MMM D h:mm A"))
-  const toggleApp = useToggleApp()
-  
+  const timeRef = useRef(dayjs().format("ddd, MMM D h:mm A"));
+  const toggleApp = useToggleApp();
+  const { setActiveLocation, resetLocationHistory } = useLocationStore();
+  const { setLocationStatus, windows } = useWindowStore();
 
   useEffect(() => {
     const intervalId = setInterval(() => {
-      timeRef.current.textContent = dayjs().format("ddd, MMM D h:mm A")
-    }, 1000)
+      timeRef.current.textContent = dayjs().format("ddd, MMM D h:mm A");
+    }, 1000);
 
-    return () => clearInterval(intervalId) // cleanup
-  }, [])
+    return () => clearInterval(intervalId); // cleanup
+  }, []);
 
+  const handleToggle = (id) => {
+    const win = windows[id];
+
+    if (win.isOpen && !win.isMaximized) {
+      return;
+    }
+
+    if (win.isMaximized) {
+      toggleApp(id);
+      return;
+    }
+
+    if (id === "finder") {
+      setLocationStatus(id, false);
+      setActiveLocation(locations.work);
+      resetLocationHistory();
+    }
+
+    toggleApp(id);
+  };
 
   return (
     <nav>
@@ -26,34 +49,28 @@ const Navbar = () => {
 
         <ul>
           {navLinks.map(({ id, name, type }) => (
-            <li key={id}
-            onClick={() => toggleApp(type)}
-            >
+            <li key={id} onClick={() => handleToggle(type)}>
               <p>{name}</p>
             </li>
           ))}
         </ul>
-
       </div>
 
       <div>
         <div>
           <ul>
-            {
-              navIcons.map(({ id, img }) => (
-                <li key={id}>
-                  <img src={img} className="icon-hover" alt={`icon-${id}`} />
-                </li>
-              ))
-            }
+            {navIcons.map(({ id, img }) => (
+              <li key={id}>
+                <img src={img} className="icon-hover" alt={`icon-${id}`} />
+              </li>
+            ))}
           </ul>
         </div>
-
 
         <time ref={timeRef}></time>
       </div>
     </nav>
-  )
-}
+  );
+};
 
-export default Navbar
+export default Navbar;

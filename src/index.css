@@ -313,7 +313,7 @@ body {
           @apply font-semibold text-sm text-white;
         }
         img {
-          @apply mb-3
+          @apply mb-5
         }
       }
     }
@@ -703,7 +703,7 @@ body {
   }
 
   #mobile-contact .content ul li img {
-    @apply mb-3;
+    @apply mb-5;
   }
 
   #txtfile {
