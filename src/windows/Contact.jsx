@@ -36,7 +36,8 @@ const Contact = () => {
                     </a>
                     <p> {text}</p>
                 </li>))
-            } </ul>
+            } 
+            </ul>
         </div>
     </>)
 }

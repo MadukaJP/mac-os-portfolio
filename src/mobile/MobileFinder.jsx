@@ -40,7 +40,7 @@ const Finder = () => {
     popLocationFromHistory();
   };
 
-  const handleOpenFolder = (item) => {
+  const handleOpenItem = (item) => {
     setLocationStatus("finder", true);
     if (item.fileType === "pdf") return openWindow("resume");
     if (item.kind === "folder") {
@@ -66,7 +66,7 @@ const Finder = () => {
       );
       const newHistory = locationHistory.slice(0, locationIndex);
       setLocationHistory(newHistory);
-      handleOpenFolder(item);
+      handleOpenItem(item);
     }
 
    
@@ -91,7 +91,7 @@ const Finder = () => {
       <div className="finder-gallery">
         <ul>
           {currentLocation?.map((item) => (
-            <li onClick={() => handleOpenFolder(item)} key={item.id}>
+            <li onClick={() => handleOpenItem(item)} key={item.id}>
               <div className="finder-item">
                 <img
                   alt={item.kind}

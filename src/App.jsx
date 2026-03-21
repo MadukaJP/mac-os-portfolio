@@ -12,7 +12,13 @@ import {
   Contact,
   Home,
 } from "./windows";
-import { MobileFinder, MobileHome } from "./mobile";
+import {
+  MobileFinder,
+  MobileHome,
+  MobileResume,
+  MobileTerminal,
+  MobileContact,
+} from "./mobile";
 
 gsap.registerPlugin(Draggable);
 
@@ -35,6 +41,9 @@ const App = () => {
       
       <MobileHome />
       <MobileFinder />
+      <MobileResume />
+      <MobileTerminal />
+      <MobileContact />
     </main>
   );
 };

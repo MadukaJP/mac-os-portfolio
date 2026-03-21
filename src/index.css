@@ -214,6 +214,80 @@ body {
     }
   }
 
+  #mobile-terminal {
+    @apply absolute top-0 z-[60] bg-white w-screen h-screen pt-20 select-none overflow-y-auto sm:hidden!;
+  }
+
+  #mobile-terminal.dark,
+  .dark #mobile-terminal {
+    @apply bg-gray-800;
+  }
+
+  /* Techstack wrapper */
+  #mobile-terminal .techstack {
+    @apply p-5 text-sm text-black;
+    font-family: var(--font-roboto);
+  }
+
+  #mobile-terminal.dark .techstack,
+  .dark #mobile-terminal .techstack {
+    @apply text-white;
+  }
+
+  /* Content sections */
+  #mobile-terminal .techstack .content {
+    @apply my-7 pb-10 border-b border-dashed;
+  }
+
+  /* spacing between children */
+  #mobile-terminal .techstack .content > :not(:last-child) {
+    @apply mb-5;
+  }
+
+  /* check icon */
+  #mobile-terminal .techstack .content .check {
+    @apply w-5 text-green-600;
+  }
+
+  /* heading */
+  #mobile-terminal .techstack .content h3 {
+    @apply w-32 font-semibold text-green-600 ml-2;
+  }
+
+  /* list */
+  #mobile-terminal .techstack .content ul {
+    @apply ml-7 mt-2 flex flex-col gap-1;
+  }
+
+  /* list item dash */
+  #mobile-terminal .techstack .content ul li::before {
+    content: "-";
+    @apply mr-2;
+  }
+
+  /* marker styling (if using list-style) */
+  #mobile-terminal .techstack .content ul li::marker {
+    @apply font-bold text-green-600;
+  }
+
+  /* footnote spacing */
+  #mobile-terminal .techstack .footnote > :not(:last-child) {
+    @apply mb-2;
+  }
+
+  /* footnote */
+  #mobile-terminal .techstack .footnote {
+    @apply text-green-600;
+  }
+
+  #mobile-terminal .techstack .footnote p {
+    @apply flex items-center;
+  }
+
+  #mobile-terminal .techstack .footnote p svg {
+    @apply w-5 mr-5;
+  }
+
   #contact {
     @apply max-sm:hidden! max-w-2xl absolute top-60 left-5/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
 
@@ -237,6 +311,9 @@ body {
 
         p {
           @apply font-semibold text-sm text-white;
+        }
+        img {
+          @apply mb-3
         }
       }
     }
@@ -303,13 +380,91 @@ body {
   }
 
   #resume {
-    @apply max-sm:hidden! w-fit h-fit absolute top-16 left-7/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+    @apply max-sm:hidden! absolute top-16 left-[52%] flex h-[84vh] w-[min(56rem,92vw)] -translate-x-1/2 flex-col overflow-hidden rounded-xl bg-white shadow-2xl drop-shadow-2xl;
 
     #window-header {
       h2 {
         @apply font-bold text-sm text-center flex-1;
       }
     }
+  }
+
+  #resume .resume-window-body {
+    @apply min-h-0 flex-1;
+  }
+
+  .resume-viewer {
+    @apply h-full overflow-y-auto sm:bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.9),_rgba(226,232,240,0.9))];
+  }
+
+  .resume-document {
+    @apply mx-auto flex min-h-full flex-col items-center gap-5 px-3 py-4 max-sm:px-0 sm:py-5;
+  }
+
+  .resume-page {
+    @apply overflow-hidden sm:rounded-3xl border border-white/70 bg-white sm:shadow-[0_20px_60px_rgba(15,23,42,0.16)];
+  }
+
+  .resume-page canvas {
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  .resume-loading-state {
+    @apply flex min-h-72 w-full max-w-xl flex-col items-center justify-center gap-4 rounded-[1.75rem] border border-white/80 bg-white/85 px-6 py-10 text-center text-slate-700 shadow-[0_16px_50px_rgba(15,23,42,0.12)] backdrop-blur;
+  }
+
+  .resume-loading-state.compact {
+    @apply min-h-40 gap-3 sm:rounded-3xl px-5 py-8;
+  }
+
+  .resume-loading-icon-wrap {
+    @apply flex size-14 items-center justify-center rounded-full bg-sky-100 text-sky-600;
+  }
+
+  .resume-loading-icon-wrap.error {
+    @apply bg-rose-100 text-rose-600;
+  }
+
+  .resume-loading-icon {
+    @apply size-6 animate-spin;
+  }
+
+  .resume-error-icon {
+    @apply size-6;
+  }
+
+  .resume-loading-title {
+    @apply text-base font-semibold text-slate-900;
+  }
+
+  .resume-loading-copy {
+    @apply max-w-sm text-sm leading-6 text-slate-500;
+  }
+
+  .resume-loading-skeleton {
+    @apply flex w-full max-w-sm flex-col gap-2;
+  }
+
+  .resume-loading-skeleton span {
+    @apply block h-3 animate-pulse rounded-full bg-slate-200;
+  }
+
+  .resume-loading-skeleton span:nth-child(2) {
+    @apply w-11/12 self-center;
+  }
+
+  .resume-loading-skeleton span:nth-child(3) {
+    @apply w-8/12 self-center;
+  }
+
+  .resume-download-link {
+    @apply inline-flex items-center gap-2 rounded-full bg-slate-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-slate-700;
+  }
+
+  .resume-empty-state {
+    @apply hidden;
   }
 
   #finder {
@@ -426,6 +581,129 @@ body {
   #mobile-finder.dark .item-name,
   .dark #mobile-finder .item-name {
     @apply text-white;
+  }
+
+  #mobile-resume {
+    @apply absolute top-0 z-[60] h-screen w-screen overflow-y-auto bg-[#eef3f8] pt-20 select-none sm:hidden!;
+  }
+
+  #mobile-resume.dark,
+  .dark #mobile-resume {
+    @apply bg-slate-900;
+  }
+
+  #mobile-resume .mobile-resume-shell {
+    @apply sm:px-4 pb-8;
+  }
+
+  #mobile-resume .mobile-resume-actions {
+    @apply mb-4 flex justify-end;
+  }
+
+  #mobile-resume .mobile-resume-download {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/90 px-4 py-2 text-sm font-medium text-slate-700 shadow-sm backdrop-blur transition-transform duration-200 active:scale-95;
+  }
+
+  #mobile-resume .resume-viewer {
+    @apply overflow-visible rounded-[1.75rem] bg-transparent;
+  }
+
+  #mobile-resume .resume-document {
+    @apply px-0 pb-3 pt-0;
+  }
+
+  #mobile-resume .resume-loading-state {
+    @apply min-h-[22rem];
+  }
+
+  #mobile-resume .resume-loading-copy,
+  #mobile-resume .mobile-resume-download,
+  #mobile-resume #mobile-window-header p {
+    @apply text-slate-700;
+  }
+
+  #mobile-resume.dark .mobile-resume-download,
+  .dark #mobile-resume .mobile-resume-download {
+    @apply border-slate-700 bg-slate-800/90 text-slate-100;
+  }
+
+  #mobile-resume.dark .resume-loading-state,
+  .dark #mobile-resume .resume-loading-state {
+    @apply border-slate-700/70 bg-slate-800/90 text-slate-100;
+  }
+
+  #mobile-resume.dark .resume-loading-title,
+  .dark #mobile-resume .resume-loading-title {
+    @apply text-white;
+  }
+
+  #mobile-resume.dark .resume-loading-copy,
+  .dark #mobile-resume .resume-loading-copy {
+    @apply text-slate-300;
+  }
+
+  #mobile-resume.dark .resume-loading-skeleton span,
+  .dark #mobile-resume .resume-loading-skeleton span {
+    @apply bg-slate-700;
+  }
+
+  #mobile-contact {
+    @apply absolute top-0 z-[60] bg-white w-screen h-screen pt-20 select-none overflow-y-auto sm:hidden!;
+  }
+
+  #mobile-contact.dark,
+  .dark #mobile-contact {
+    @apply bg-gray-800;
+  }
+
+  /* Content wrapper */
+  #mobile-contact .content {
+    @apply flex flex-col items-center p-5;
+  }
+
+  /* spacing between children */
+  #mobile-contact .content > :not(:last-child) {
+    @apply mb-5;
+  }
+
+  /* Heading */
+  #mobile-contact .content h3 {
+    @apply text-center text-xl font-semibold;
+  }
+
+  /* Paragraph */
+  #mobile-contact .content p {
+    @apply max-w-xs text-center text-base;
+  }
+
+  /* List */
+  #mobile-contact .content ul {
+    @apply flex flex-wrap items-center gap-3;
+  }
+
+  /* List item */
+  #mobile-contact .content ul li {
+    @apply w-full p-3 rounded-xl origin-center transition-all duration-300;
+  }
+
+  @media (hover: hover) {
+    #mobile-contact .content ul li:hover {
+      @apply -translate-y-0.5 scale-105;
+    }
+  }
+
+  /* spacing inside anchor children */
+  #mobile-contact .content ul li a > :not(:last-child) {
+    @apply space-y-5;
+  }
+
+  /* text inside card */
+  #mobile-contact .content ul li p {
+    @apply text-left text-sm font-semibold text-white;
+  }
+
+  #mobile-contact .content ul li img {
+    @apply mb-3;
   }
 
   #txtfile {
