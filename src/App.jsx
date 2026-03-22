@@ -18,13 +18,17 @@ import {
   MobileResume,
   MobileTerminal,
   MobileContact,
+  MobileText,
+  MobileImage,
 } from "./mobile";
+import useThemeStore from "./store/theme";
 
 gsap.registerPlugin(Draggable);
 
 const App = () => {
+  const { theme } = useThemeStore();
   return (
-    <main id="app">
+    <main id="app" className={theme}>
       <Navbar />
       <MobileNavbar />
       <Welcome />
@@ -44,6 +48,8 @@ const App = () => {
       <MobileResume />
       <MobileTerminal />
       <MobileContact />
+      <MobileText />
+      <MobileImage />
     </main>
   );
 };

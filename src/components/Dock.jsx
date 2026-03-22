@@ -4,12 +4,10 @@ import { Tooltip } from 'react-tooltip';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import useWindowStore from '../store/window';
-import { useIsMobile } from '../hooks/useIsMobile';
 
 const Dock = () => {
-    const { openWindow, closeWindow, restoreWindow, setLocationStatus, windows } = useWindowStore();
+    const { openWindow, closeWindow, restoreWindow, windows } = useWindowStore();
     const dockRef = useRef(null);
-    const isMobile = useIsMobile();
 
     useGSAP(() => {
         const dock = dockRef.current
@@ -71,9 +69,9 @@ const Dock = () => {
             return;
         }
 
-        if (id === "finder" && !isMobile) {
-            setLocationStatus(id, true);
-        }
+        // if (id === "finder" && !isMobile) {
+        //     setLocationStatus(id, false);
+        // }
 
         if (window.isFullMinimized) {
             restoreWindow(id);

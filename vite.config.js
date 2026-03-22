@@ -11,6 +11,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
+      "@": resolve(__dirname, "./src"),
       '#components': resolve(__dirname, 'src/components'),
       '#constants': resolve(__dirname, 'src/constants'),
       '#store': resolve(__dirname, 'src/store'),

@@ -5,12 +5,22 @@ import { useToggleApp } from "../hooks/useToggleApp";
 import { locations } from "../constants";
 import useLocationStore from "../store/location";
 import useWindowStore from "../store/window";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "./ui/dropdown-menu";
+import { Laptop, Moon, Sun } from "lucide-react";
+import useThemeStore from "@/store/theme";
 
 const Navbar = () => {
   const timeRef = useRef(dayjs().format("ddd, MMM D h:mm A"));
   const toggleApp = useToggleApp();
   const { setActiveLocation, resetLocationHistory } = useLocationStore();
   const { setLocationStatus, windows } = useWindowStore();
+  const { userTheme, getResolvedTheme, setTheme } = useThemeStore();
+  const theme = getResolvedTheme();
 
   useEffect(() => {
     const intervalId = setInterval(() => {
@@ -23,7 +33,7 @@ const Navbar = () => {
   const handleToggle = (id) => {
     const win = windows[id];
 
-    if (win.isOpen && !win.isMaximized) {
+    if (win.isOpen && !win.isMaximized && !win.isFullMinimized) {
       return;
     }
 
@@ -44,7 +54,7 @@ const Navbar = () => {
   return (
     <nav>
       <div>
-        <img src="/images/logo.svg" alt="logo" />
+        <img className="" src="/images/logo.svg" alt="logo" />
         <p className="font-bold">JohnPeter's Portfolio</p>
 
         <ul>
@@ -59,11 +69,62 @@ const Navbar = () => {
       <div>
         <div>
           <ul>
-            {navIcons.map(({ id, img }) => (
-              <li key={id}>
-                <img src={img} className="icon-hover" alt={`icon-${id}`} />
-              </li>
-            ))}
+            {navIcons.map(({ id, img }, idx) => {
+              const isLast = idx === navIcons.length - 1;
+              if (isLast) {
+                // Custom HTML structure for the last item
+                return (
+                  <li key={id}>
+                    <DropdownMenu>
+                      <DropdownMenuTrigger className="mt-1.5 outline-none">
+                        <img
+                          src={img}
+                          className="icon cursor-pointer!"
+                          alt={`icon-${id}`}
+                        />
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent
+                        align="center"
+                        className={`${theme} z-10000 outline-none rounded-md border border-accent p-1 shadow-md w-fit`}
+                      >
+                        <DropdownMenuItem
+                          className={`system-dropdown-item ${userTheme === "light" ? "bg-accent" : ""}`}
+                          onClick={() => setTheme("light")}
+                        >
+                          <Sun
+                            className={
+                              theme === "light" ? "fill-[#ffc030]" : ""
+                            }
+                          />
+                          Light
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          className={`system-dropdown-item ${userTheme === "dark" ? "bg-accent" : ""}`}
+                          onClick={() => setTheme("dark")}
+                        >
+                          <Moon
+                            className={theme === "dark" ? "fill-[#ff6157]" : ""}
+                          />
+                          Dark
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          className={`system-dropdown-item ${userTheme === "system" ? "bg-accent" : ""}`}
+                          onClick={() => setTheme("system")}
+                        >
+                          <Laptop className="" />
+                          System
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </li>
+                );
+              }
+              return (
+                <li key={id}>
+                  <img src={img} className="icon" alt={`icon-${id}`} />
+                </li>
+              );
+            })}
           </ul>
         </div>
 

@@ -9,13 +9,13 @@ const MobileWindowHeader = ({ id, title, onGoBack}) => {
   return (
     <div
       id="mobile-window-header"
-      className="flex justify-between items-center gap-5 px-3 pb-3 relative z-10"
+      className="dark:text-white flex justify-between items-center gap-5 px-3 pb-3 relative z-10"
     >
       <button onClick={handleGoBack} className="flex-1 flex items-center gap-2 cursor-pointer">
         <ChevronLeft className="icon size-6" />
         <p className="text-sm text-blue-500">Go Back</p>
       </button>
-      <p className="flex-[1.5] text-lg font-georama text-black line-clamp-1">
+      <p className="flex-[1.5] text-lg font-georama line-clamp-1">
         {title}
       </p>
     </div>

@@ -95,8 +95,8 @@ const Finder = () => {
               <div className="finder-item">
                 <img
                   alt={item.kind}
-                  className="size-16"
-                  src={`/images/${item.kind}.png`}
+                  className="file-icon"
+                  src={item.kind === "folder" ? "/images/folder.png" : item.icon}
                 />
                 <p className="item-name">{item.name}</p>
               </div>

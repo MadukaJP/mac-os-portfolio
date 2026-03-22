@@ -17,10 +17,10 @@ const Home = () => {
   }, []);
 
   const handleOpenProjectFinder = (project) => {
-    setActiveLocation(project);
     openWindow("finder");
+    setActiveLocation(project);
+    setLocationHistory([locations.work, project]); 
     setLocationStatus("finder", true);
-    setLocationHistory([locations.work, project]);
   };
 
   return (

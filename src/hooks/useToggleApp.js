@@ -18,7 +18,7 @@ export const useToggleApp = () => {
         } else if (window.isOpen) {
             closeWindow(id);
         } else {
-            openWindow(id);
+            openWindow(id, data);
         }
     }
 

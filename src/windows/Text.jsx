@@ -60,4 +60,3 @@ const Text = () => {
 const TextWindow = WindowWrapper(Text, 'txtfile')
 
 export default TextWindow
-

@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React from "react";
 import WindowWrapper from "../hoc/WindowWrapper";
 import { WindowHeader } from "../components";
 import { Search } from "lucide-react";
@@ -10,8 +10,7 @@ import { useToggleApp } from "../hooks/useToggleApp";
 
 const Finder = () => {
   const { setActiveLocation, activeLocation, setLocationHistory } = useLocationStore();
-  const { openWindow, setLocationStatus, windows } = useWindowStore();
-  const { isOpen } = windows.finder;
+  const { setLocationStatus} = useWindowStore();
   const toggleApp = useToggleApp();
 
   const renderList = (name, items, history) => {
@@ -41,18 +40,13 @@ const Finder = () => {
   };
 
   const openItem = (item) => {
-    if (item.fileType === "pdf") return openWindow("resume");
+    if (item.fileType === "pdf") return toggleApp("resume");
     if (item.kind === "folder") return setActiveLocation(item);
     if (["fig", "url"].includes(item.fileType) && item.href)
       return window.open(item.href);
 
     toggleApp(`${item.fileType}${item.kind}`, item);
   };
-
-  useEffect(() => {
-    if (!isOpen) return;
-    setActiveLocation(locations.work);
-  }, [isOpen]);
 
   const WORK_HISTORY = [locations.work];
 

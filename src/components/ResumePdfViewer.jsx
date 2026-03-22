@@ -95,7 +95,7 @@ const ResumePdfViewer = ({ className = "", maxPageWidth = 860 }) => {
           ? Array.from({ length: numPages }, (_, index) => (
               <Page
                 key={`resume-page-${index + 1}`}
-                className="resume-page"
+                className="resume-page dark:invert"
                 loading={<ResumeLoadingState compact />}
                 pageNumber={index + 1}
                 renderAnnotationLayer
