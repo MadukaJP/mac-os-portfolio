@@ -5,19 +5,21 @@ import { useGSAP } from "@gsap/react";
 import Draggable from "gsap/Draggable";
 import useWindowStore from "../store/window";
 import useLocationStore from "../store/location";
+import { useToggleApp } from "@/hooks/useToggleApp";
 
 const projects = locations.work.children ?? [];
 
 const Home = () => {
   const { setActiveLocation, setLocationHistory } = useLocationStore();
-  const { openWindow, setLocationStatus } = useWindowStore();
+  const { setLocationStatus } = useWindowStore();
+  const { toggleApp2 : toggleApp } = useToggleApp();
 
   useGSAP(() => {
     Draggable.create(".folder");
   }, []);
 
   const handleOpenProjectFinder = (project) => {
-    openWindow("finder");
+    toggleApp("finder");
     setActiveLocation(project);
     setLocationHistory([locations.work, project]); 
     setLocationStatus("finder", true);

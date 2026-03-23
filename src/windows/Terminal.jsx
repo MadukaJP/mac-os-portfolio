@@ -5,6 +5,7 @@ import { Check, Flag } from 'lucide-react'
 import { WindowHeader } from '../components'
 
 const Terminal = () => {
+     const stackCount = techStack.length;
     return (
         <>
             <WindowHeader target="terminal">
@@ -47,7 +48,7 @@ const Terminal = () => {
 
                 <div className='footnote'>
                     <p>
-                        <Check size={20} /> 5 of 5 stacks loaded successfully (100%)
+                        <Check size={20} /> {stackCount} of {stackCount} stacks loaded successfully (100%)
                     </p>
 
                     <p className='text-black dark:text-white'>

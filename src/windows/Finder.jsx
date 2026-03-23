@@ -6,12 +6,15 @@ import { locations } from "../constants";
 import useLocationStore from "../store/location";
 import clsx from "clsx";
 import useWindowStore from "../store/window";
-import { useToggleApp } from "../hooks/useToggleApp";
+import { useToggleApp } from "@/hooks/useToggleApp";
 
 const Finder = () => {
-  const { setActiveLocation, activeLocation, setLocationHistory } = useLocationStore();
-  const { setLocationStatus} = useWindowStore();
-  const toggleApp = useToggleApp();
+  const { setActiveLocation, activeLocation, setLocationHistory } =
+    useLocationStore();
+  const { setLocationStatus } =
+    useWindowStore();
+
+  const { toggleApp2: toggleApp } = useToggleApp();
 
   const renderList = (name, items, history) => {
     return (
@@ -21,11 +24,11 @@ const Finder = () => {
           {items.map((item) => (
             <li
               key={item.id}
-              onClick={() => { 
+              onClick={() => {
                 setActiveLocation(item);
                 setLocationStatus("finder", true);
                 setLocationHistory([...history, item]);
-            }}
+              }}
               className={clsx(
                 item.id === activeLocation?.id ? "active" : "not-active",
               )}
@@ -39,11 +42,13 @@ const Finder = () => {
     );
   };
 
+
   const openItem = (item) => {
-    if (item.fileType === "pdf") return toggleApp("resume");
     if (item.kind === "folder") return setActiveLocation(item);
     if (["fig", "url"].includes(item.fileType) && item.href)
       return window.open(item.href);
+
+    if (item.fileType === "pdf") return toggleApp("resume");
 
     toggleApp(`${item.fileType}${item.kind}`, item);
   };
@@ -59,18 +64,16 @@ const Finder = () => {
       </WindowHeader>
 
       <div className="bg-white flex h-full">
+        <div className="sidebar">
+          {renderList("Favorites", Object.values(locations), [])}
+          {renderList("Work", locations.work.children, WORK_HISTORY)}{" "}
+        </div>
 
-          <div className="sidebar">
-            {renderList("Favorites", Object.values(locations), [])}
-            {renderList("Work", locations.work.children, WORK_HISTORY)}{" "}
-          </div>
-        
         <ul className="content">
           {activeLocation &&
             activeLocation?.children?.map((item) => (
               <li
                 key={item.id}
-                className={item.position}
                 onClick={(e) => {
                   e.stopPropagation();
                   openItem(item);

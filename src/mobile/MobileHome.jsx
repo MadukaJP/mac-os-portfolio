@@ -7,7 +7,7 @@ const images = [
 ];
 
 const MobileHome = () => {
-  const toggleApp = useToggleApp();
+  const { toggleApp } = useToggleApp();
 
   return (
     <section id="mobile-home">

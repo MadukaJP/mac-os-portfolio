@@ -24,20 +24,27 @@ const Finder = () => {
   const { openWindow, setLocationStatus, windows } = useWindowStore();
 
   const { hasActiveLocation } = windows.finder;
-  const toggleApp = useToggleApp();
+  const { toggleApp } = useToggleApp();
 
   const currentLocation = hasActiveLocation ? activeLocation.children : rootLocation;
 
   const handleGoBack = () => {
+
+    const prevLocation = locationHistory[locationHistory.length - 2];
     if (locationHistory.length === 1) {
       setLocationHistory([]);
       setLocationStatus("finder", false);
       setActiveLocation(locations.work);
+      return;
     } else if (locationHistory.length === 0) {
       toggleApp("finder");
+      return;
     }
 
+
     popLocationFromHistory();
+    setActiveLocation(prevLocation);
+
   };
 
   const handleOpenItem = (item) => {

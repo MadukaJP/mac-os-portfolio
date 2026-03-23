@@ -3,7 +3,7 @@ import React from "react";
 import { useToggleApp } from "../hooks/useToggleApp";
 
 const MobileWindowHeader = ({ id, title, onGoBack}) => {
-  const toggleApp = useToggleApp();
+  const { toggleApp } = useToggleApp();
   const handleGoBack = onGoBack ? onGoBack : () => toggleApp(id);
 
   return (

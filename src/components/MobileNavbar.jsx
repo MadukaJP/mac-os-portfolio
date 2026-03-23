@@ -2,6 +2,7 @@ import React from "react";
 import { useEffect, useRef } from "react";
 import dayjs from "dayjs";
 import { Battery, Wifi } from "lucide-react";
+import ThemeControl from "./ThemeControl";
 
 const MobileNavbar = () => {
   const timeRef = useRef(dayjs().format("h:mm A"));
@@ -22,8 +23,11 @@ const MobileNavbar = () => {
       <time ref={timeRef}>12:12 AM</time>
       <div className="bg-black flex-1 rounded-full px-2 py-5"></div>
       <ul className="flex items-center gap-2">
-        <li>
+        {/* <li>
           <Wifi className="icon size-6.5" />
+        </li> */}
+        <li className="flex items-center">
+            <ThemeControl />
         </li>
         <li>
           <Battery className="icon size-6.5 fill-[#1AFA64]" />

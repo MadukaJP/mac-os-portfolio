@@ -59,7 +59,7 @@ const Dock = () => {
         }
     })
 
-    const toggleApp = ({ id, canOpen }) => {
+    const  toggleApp  = ({ id, canOpen }) => {
         if (!canOpen) return;
 
         const window = windows[id];

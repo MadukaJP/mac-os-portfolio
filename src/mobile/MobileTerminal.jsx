@@ -8,6 +8,7 @@ const ID = "terminal";
 
 const Terminal = () => {
   const locationName = "Terminal";
+  const stackCount = techStack.length;
 
   return (
     <>
@@ -39,7 +40,7 @@ const Terminal = () => {
         <div className="footnote">
           <p>
           <Check size={20} />
-            5 of 5 stacks loaded successfully (100%)
+            {stackCount} of {stackCount} stacks loaded successfully (100%)
           </p>
           <p className="text-black dark:text-white">
            <Flag size={15} fill="black" />
