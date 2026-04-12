@@ -85,9 +85,10 @@ const Dock = () => {
     return (
         <section id="dock" >
             <div ref={dockRef} className="dock-container">
-                {dockApps.map(({ id, name, icon, canOpen }, index) => (
+                {dockApps.map(({ id, name, icon, canOpen },index) => (
                     <div key={id} id={`${id}-dock`} className={`relative flex justify-center
-                    ${index >= dockApps.length - 2 && 'max-sm:hidden' }
+                     ${(index >= dockApps.length - 1) && 'max-sm:hidden' }
+                     ${(id === 'resume') && 'sm:hidden' }
                     `}>
                         <button
                             type="button"
@@ -101,7 +102,7 @@ const Dock = () => {
                         >
                             <img src={`/images/${icon}`} alt={name}
                                 loading='lazy'
-                                className={canOpen ? '' : 'opacity-60'}
+                                className={`w-20 ${canOpen ? '' : 'opacity-60'}`}
                             />
                         </button>
                     </div>

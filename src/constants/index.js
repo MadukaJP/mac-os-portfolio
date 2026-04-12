@@ -1,3 +1,5 @@
+import { optimizeCloudinaryImage } from "@/mobile/optimizeCloudinaryLink";
+
 const navLinks = [
     {
         id: 1,
@@ -37,16 +39,22 @@ const dockApps = [
         icon: "finder.png",
         canOpen: true
     },
+    // {
+    //     id: "safari",
+    //     name: "Articles", // was "Safari"
+    //     icon: "safari.png",
+    //     canOpen: false
+    // },
+    // {
+    //     id: "photos",
+    //     name: "Gallery", // was "Photos"
+    //     icon: "photos.png",
+    //     canOpen: false
+    // },
     {
-        id: "safari",
-        name: "Articles", // was "Safari"
-        icon: "safari.png",
-        canOpen: true
-    },
-    {
-        id: "photos",
-        name: "Gallery", // was "Photos"
-        icon: "photos.png",
+        id: "resume",
+        name: "Resume", 
+        icon: "pages.png",
         canOpen: true
     },
     {
@@ -108,7 +116,7 @@ const techStack = [
     },
     {
       category: "Backend",
-      items: ["Node.js", "Express", "Django"]
+      items: ["Node.js", "Express", "Django", "FastAPI"]
     },
     {
       category: "Database",
@@ -126,25 +134,25 @@ const socials = [
         text: "Github",
         icon: "/icons/github.svg",
         bg: "#f4656b",
-        link: "https://github.com/JavaScript-Mastery-Pro"
+        link: "https://github.com/MadukaJP"
     }, {
         id: 2,
-        text: "Platform",
-        icon: "/icons/atom.svg",
+        text: "Whatsapp",
+        icon: "/icons/whatsapp.svg",
         bg: "#4bcb63",
-        link: "https://jsmastery.com/"
+        link: "https://wa.me/2349121108060"
     }, {
         id: 3,
         text: "Twitter/X",
         icon: "/icons/twitter.svg",
         bg: "#ff866b",
-        link: "https://x.com/jsmasterypro"
+        link: "https://x.com/MadukaJohnpeter"
     }, {
         id: 4,
         text: "LinkedIn",
         icon: "/icons/linkedin.svg",
         bg: "#05b6f6",
-        link: "https://www.linkedin.com/company/javascriptmastery/posts/?feedView=all"
+        link: "https://linkedin.com/in/johnpeter-maduka-b3b238351"
     },
 ];
 
@@ -237,7 +245,7 @@ const WORK_LOCATION = {
                     icon: "/images/safari.png",
                     kind: "file",
                     fileType: "url",
-                    href: "https://your-demo-link.com",
+                    href: "https://stayfind.vercel.app",
                     position: "top-10 right-20"
                 }, {
                     id: 3,
@@ -246,10 +254,11 @@ const WORK_LOCATION = {
                     kind: "file",
                     fileType: "img",
                     position: "top-52 right-80",
-                    imageUrl: "/images/project-4.png"
+                    imageUrl: "/images/projects/stayfinds.png"
                 },
             ]
-        }, {
+        }, 
+        {
             id: 6,
             name: "KuhstomDataDPT",
             icon: "/images/folder.png",
@@ -277,19 +286,20 @@ const WORK_LOCATION = {
                     icon: "/images/safari.png",
                     kind: "file",
                     fileType: "url",
-                    href: "https://your-demo-link.com",
+                    href: "https://kuhstomdatagpt.com",
                     position: "top-10 right-20"
                 }, {
                     id: 3,
-                    name: "datagpt.png",
+                    name: "KuhstomDataGPT.png",
                     icon: "/images/image.png",
                     kind: "file",
                     fileType: "img",
                     position: "top-52 right-80",
-                    imageUrl: "/images/project-5.png"
+                    imageUrl: "/images/projects/kuhstomdatagpt.png"
                 }
             ]
-        }, {
+        },
+         {
             id: 7,
             name: "KuhstomLMS",
             icon: "/images/folder.png",
@@ -317,7 +327,7 @@ const WORK_LOCATION = {
                     icon: "/images/safari.png",
                     kind: "file",
                     fileType: "url",
-                    href: "https://your-demo-link.com",
+                    href: "https://stage.kuhstomlms.com/",
                     position: "top-10 right-20"
                 }, {
                     id: 3,
@@ -326,7 +336,53 @@ const WORK_LOCATION = {
                     kind: "file",
                     fileType: "img",
                     position: "top-52 right-80",
-                    imageUrl: "/images/project-6.png"
+                    imageUrl: "/images/projects/kuhstomlms.png"
+                }
+            ]
+        },
+        {
+            id: 8,
+            name: "Vendrix LLC",
+            icon: "/images/folder.png",
+            kind: "folder",
+            position: "top-10 left-50",
+            windowPosition: "top-[30px] left-[300px]",
+            children: [
+                {
+                    id: 1,
+                    name: "Vendrix Project.txt",
+                    icon: "/images/txt.png",
+                    kind: "file",
+                    fileType: "txt",
+                    position: "top-5 left-10",
+                    description: [
+                        "Vendrix LLC is a modern AI-powered vending solution designed to revolutionize unattended retail experiences.",
+                        "The platform offers smart vending machines that are sleek, efficient, and sustainable, with seamless and cashless transactions.",
+                        "I focused on designing a clean and modern UI that communicates innovation, using bold visuals and structured layouts to highlight services and products.",
+                        "The system includes multiple vending solutions such as Micromart (self-service stores), 24/7 smart vending machines, and combo vending machines for snacks and drinks.",
+                        "Key features include AI-powered payments, real-time inventory tracking, analytics dashboards, and customizable vending solutions tailored to different environments.",
+                        "The platform also emphasizes business value by targeting corporate offices, schools, gyms, apartments, healthcare facilities, and retail spaces.",
+                        "Additional highlights include free installation, 24/7 support, eco-friendly machine design, and detailed consumption insights to optimize product offerings.",
+                        "Overall, Vendrix positions itself as a future-forward vending technology company combining AI, convenience, and sustainability."
+                    ]
+                },
+                {
+                    id: 2,
+                    name: "vendrixshop.com",
+                    icon: "/images/safari.png",
+                    kind: "file",
+                    fileType: "url",
+                    href: "https://www.vendrixshop.com",
+                    position: "top-10 right-20"
+                },
+                {
+                    id: 3,
+                    name: "vendrix.png",
+                    icon: "/images/image.png",
+                    kind: "file",
+                    fileType: "img",
+                    position: "top-52 right-80",
+                    imageUrl: "/images/projects/vendrixshop.png"
                 }
             ]
         }
@@ -347,7 +403,7 @@ const ABOUT_LOCATION = {
             kind: "file",
             fileType: "img",
             position: "top-10 left-5",
-            imageUrl: "/images/adrian.jpg"
+            imageUrl: optimizeCloudinaryImage("https://res.cloudinary.com/dywgweuum/image/upload/v1775951759/IMG_5481_i2xjkb.jpg")
         }, {
             id: 2,
             name: "casual-me.png",
@@ -355,15 +411,15 @@ const ABOUT_LOCATION = {
             kind: "file",
             fileType: "img",
             position: "top-28 right-72",
-            imageUrl: "/images/adrian-2.jpg"
+            imageUrl: optimizeCloudinaryImage("https://res.cloudinary.com/dywgweuum/image/upload/v1775951757/IMG_5495_aoqpxw.jpg")
         }, {
             id: 3,
-            name: "conference-me.png",
+            name: "still-me.png",
             icon: "/images/image.png",
             kind: "file",
             fileType: "img",
             position: "top-52 left-80",
-            imageUrl: "/images/adrian-3.jpeg"
+            imageUrl: optimizeCloudinaryImage("https://res.cloudinary.com/dywgweuum/image/upload/v1775951759/IMG_5493_z20lbi.jpg")
         }, {
             id: 4,
             name: "about-me.txt",
@@ -372,14 +428,15 @@ const ABOUT_LOCATION = {
             fileType: "txt",
             position: "top-60 left-5",
             subtitle: "Meet the Developer Behind the Code",
-            image: "/images/adrian.jpg",
+            image:  optimizeCloudinaryImage("https://res.cloudinary.com/dywgweuum/image/upload/v1775951759/IMG_5493_z20lbi.jpg"),
             description: [
-                "Hey! I’m a frontend developer with 3+ years of experience building scalable, high-performance web apps.",
-                "I work mainly with React, Next.js, Vue, and TypeScript—focused on creating fast, smooth, and reliable user experiences.",
-                "I care a lot about clean architecture, performance, and writing code that’s easy to maintain (and easy to debug 😄).",
-                "I’ve led frontend teams, worked across the stack with Django/Flask, and built real-time features like AI chat streaming.",
-                "When I’m not coding, I’m probably refining a UI, exploring new tools, or figuring out better ways to build and ship products."
-            ]
+                "Hey! I’m a fullstack developer with 3+ years of experience building scalable, high-performance web applications.",
+                "I work across the stack with React, Next.js, Vue, and TypeScript on the frontend, and FastAPI, Django, and Node.js on the backend.",
+                "I also build mobile applications using Flutter, focusing on clean architecture and smooth user experiences.",
+                "I care deeply about performance, maintainability, and writing code that scales well as products grow.",
+                "I’ve led frontend teams, collaborated across the stack, and built real-time systems like AI-powered chat applications.",
+                "Currently, I’m focused on building fullstack and mobile projects end-to-end, continuously improving how I design, build, and ship products."
+              ]
         },
     ]
 };
@@ -412,20 +469,20 @@ const TRASH_LOCATION = {
     children: [
         {
             id: 1,
-            name: "trash1.png",
+            name: "Learning Solidity",
             icon: "/images/image.png",
             kind: "file",
             fileType: "img",
             position: "top-10 left-10",
-            imageUrl: "/images/trash-1.png"
+            imageUrl: "/images/solidity.png"
         }, {
             id: 2,
-            name: "trash2.png",
+            name: "Sentiment Analysis",
             icon: "/images/image.png",
             kind: "file",
             fileType: "img",
             position: "top-40 left-80",
-            imageUrl: "/images/trash-2.png"
+            imageUrl: "/images/huggingface.jpeg"
         },
     ]
 };

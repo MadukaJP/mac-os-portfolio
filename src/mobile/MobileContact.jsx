@@ -1,12 +1,12 @@
 import React from "react";
 import MobileWrapper from "../hoc/MobileWrapper";
 import MobileWindowHeader from "../components/MobileWindowHeader";
-import {socials} from '../constants'
+import { socials } from "../constants";
+import { optimizeCloudinaryImage } from "./optimizeCloudinaryLink";
 
 const ID = "contact";
 
 const Conatct = () => {
-
   const locationName = "Contact";
 
   return (
@@ -14,9 +14,9 @@ const Conatct = () => {
       <MobileWindowHeader id={ID} title={locationName} />
       <div className="content">
         <img
-          alt="Adrian"
-          className="w-20 rounded-full"
-          src="/images/adrian.jpg"
+          alt="Johnpeter"
+          className="size-20 rounded-full"
+          src={`${optimizeCloudinaryImage("https://res.cloudinary.com/dywgweuum/image/upload/v1775951757/IMG_5495_aoqpxw.jpg")}`}
         />
         <h3>Let's Connect</h3>
         <p>Got an idea? A bug to squash? Or just wanna talk tech? I'm in.</p>
@@ -30,8 +30,9 @@ const Conatct = () => {
                 title={text}
               >
                 <img src={icon} alt={text} className="size-5" />
+
+                <p>{text}</p>
               </a>
-              <p>{text}</p>
             </li>
           ))}
         </ul>

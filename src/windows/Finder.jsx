@@ -63,7 +63,7 @@ const Finder = () => {
         </div>
       </WindowHeader>
 
-      <div className="bg-white flex h-full">
+      <div className="bg-white flex h-full overflow-hidden">
         <div className="sidebar">
           {renderList("Favorites", Object.values(locations), [])}
           {renderList("Work", locations.work.children, WORK_HISTORY)}{" "}
