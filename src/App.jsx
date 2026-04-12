@@ -4,7 +4,6 @@ import { Draggable } from "gsap/Draggable";
 import gsap from "gsap";
 import {
   Terminal,
-  Safari,
   Resume,
   Finder,
   Text,
@@ -36,7 +35,6 @@ const App = () => {
       <Home />
 
       <Terminal />
-      <Safari />
       <Resume />
       <Finder />
       <Text />

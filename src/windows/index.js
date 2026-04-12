@@ -1,5 +1,4 @@
 import Terminal from './Terminal'
-import Safari from './Safari'
 import Resume from './Resume'
 import Finder from './Finder'
 import Text from './Text'
@@ -9,4 +8,4 @@ import Home from './Home'
 import MobileHome from '../mobile/MobileHome'
 
 
-export { Terminal, Safari, Resume, Finder, Text, Image, Contact, Home, MobileHome };
+export { Terminal, Resume, Finder, Text, Image, Contact, Home, MobileHome };

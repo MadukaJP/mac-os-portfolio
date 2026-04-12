@@ -39,18 +39,6 @@ const dockApps = [
         icon: "finder.png",
         canOpen: true
     },
-    // {
-    //     id: "safari",
-    //     name: "Articles", // was "Safari"
-    //     icon: "safari.png",
-    //     canOpen: false
-    // },
-    // {
-    //     id: "photos",
-    //     name: "Gallery", // was "Photos"
-    //     icon: "photos.png",
-    //     canOpen: false
-    // },
     {
         id: "resume",
         name: "Resume", 
@@ -75,27 +63,6 @@ const dockApps = [
     },
 ];
 
-const blogPosts = [
-    {
-        id: 1,
-        date: "Sep 2, 2025",
-        title: "TypeScript Explained: What It Is, Why It Matters, and How to Master It",
-        image: "/images/blog1.png",
-        link: "https://jsmastery.com/blog/typescript-explained-what-it-is-why-it-matters-and-how-to-master-it"
-    }, {
-        id: 2,
-        date: "Aug 28, 2025",
-        title: "The Ultimate Guide to Mastering Three.js for 3D Development",
-        image: "/images/blog2.png",
-        link: "https://jsmastery.com/blog/the-ultimate-guide-to-mastering-three-js-for-3d-development"
-    }, {
-        id: 3,
-        date: "Aug 15, 2025",
-        title: "The Ultimate Guide to Mastering GSAP Animations",
-        image: "/images/blog3.png",
-        link: "https://jsmastery.com/blog/the-ultimate-guide-to-mastering-gsap-animations"
-    },
-];
 
 const techStack = [
     {
@@ -183,31 +150,14 @@ const photosLinks = [
     },
 ];
 
-const gallery = [
-    {
-        id: 1,
-        img: "/images/gal1.png"
-    }, {
-        id: 2,
-        img: "/images/gal2.png"
-    }, {
-        id: 3,
-        img: "/images/gal3.png"
-    }, {
-        id: 4,
-        img: "/images/gal4.png"
-    },
-];
 
 export {
     navLinks,
     navIcons,
     dockApps,
-    blogPosts,
     techStack,
     socials,
     photosLinks,
-    gallery
 };
 
 const WORK_LOCATION = {
@@ -454,8 +404,6 @@ const RESUME_LOCATION = {
             icon: "/images/pdf.png",
             kind: "file",
             fileType: "pdf",
-            // you can add `href` if you want to open a hosted resume
-            // href: "/your/resume/path.pdf",
         },
     ]
 };
