@@ -160,6 +160,32 @@ export {
     photosLinks,
 };
 
+export const siteMetadata = {
+    title: "JohnPeter Maduka | Full-Stack Developer Portfolio",
+    titleTemplate: "%s | JohnPeter Maduka",
+    description:
+        "JohnPeter Maduka is a full-stack developer building polished React, Next.js, Django, and Flutter products with a strong focus on performance, clean UX, and scalable engineering.",
+    keywords: [
+        "JohnPeter Maduka",
+        "full-stack developer",
+        "React developer",
+        "Next.js developer",
+        "frontend engineer",
+        "portfolio",
+        "Django",
+        "Flutter",
+        "JavaScript",
+        "TypeScript",
+    ].join(", "),
+    author: "JohnPeter Maduka",
+    siteName: "JohnPeter Maduka Portfolio",
+    locale: "en_US",
+    type: "website",
+    themeColor: "#0f172a",
+    twitterHandle: "@MadukaJohnpeter",
+    image: "https://res.cloudinary.com/dywgweuum/image/upload/v1775958339/preview_p34ypl.png",
+};
+
 const WORK_LOCATION = {
     id: 1,
     type: "work",

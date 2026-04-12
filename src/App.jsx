@@ -1,5 +1,5 @@
 import React from "react";
-import { Dock, MobileNavbar, Navbar, Welcome } from "./components";
+import { Dock, MobileNavbar, Navbar, Seo, Welcome } from "./components";
 import { Draggable } from "gsap/Draggable";
 import gsap from "gsap";
 import {
@@ -28,6 +28,7 @@ const App = () => {
   const { theme } = useThemeStore();
   return (
     <main id="app" className={theme}>
+      <Seo />
       <Navbar />
       <MobileNavbar />
       <Welcome />
